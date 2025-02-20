@@ -1,0 +1,13 @@
+import { initFirestore } from "@auth/firebase-adapter";
+import { cert } from "firebase-admin/app";
+import type { ServiceAccount } from "firebase-admin";
+
+const serviceAccount = {
+  projectId: process.env.FIREBASE_PROJECT_ID,
+  clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+  private_key: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
+};
+
+export const firestore = initFirestore({
+  credential: cert(serviceAccount as unknown as ServiceAccount),
+});
