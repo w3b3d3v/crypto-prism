@@ -35,7 +35,7 @@ export default async function RootLayout({
     <html
       lang="en"
       className="dark"
-      style={{ colorScheme: "dark" }}
+      style={{ colorScheme: "dark", backgroundColor: "#151515" }}
       suppressHydrationWarning
     >
       <body

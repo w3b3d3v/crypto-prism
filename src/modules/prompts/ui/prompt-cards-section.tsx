@@ -54,7 +54,7 @@ export const PromptCardsSection = ({
   const promptTypes = FILTER_PROMPT_TYPES[filter];
 
   return (
-    <div className="flex flex-col gap-8 w-full pb-8">
+    <div className="flex flex-col gap-5 w-full pb-8">
       {promptTypes.map((promptType) => (
         <Card
           key={`${promptData.id}-${promptType}`}
