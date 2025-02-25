@@ -1,4 +1,11 @@
-import { Book, Terminal, BarChart, Settings, Lightbulb } from "lucide-react";
+import {
+  Book,
+  Terminal,
+  BarChart,
+  Settings,
+  Lightbulb,
+  MessageSquare,
+} from "lucide-react";
 
 export const NAVIGATION_ITEMS = [
   {
@@ -15,6 +22,11 @@ export const NAVIGATION_ITEMS = [
     label: "Insights",
     href: "/insights",
     icon: BarChart,
+  },
+  {
+    label: "Chat",
+    href: "/chat",
+    icon: MessageSquare,
   },
 ] as const;
 
@@ -33,6 +45,11 @@ export const COMMAND_NAVIGATION_ITEMS = [
     label: "Insights",
     href: "/insights",
     icon: Lightbulb,
+  },
+  {
+    label: "Chat",
+    href: "/chat",
+    icon: MessageSquare,
   },
   {
     label: "Settings",

@@ -37,6 +37,33 @@ body.initial-load {
   }
 }
 
+@layer components {
+  /* Estilos para elementos de markdown */
+  .prose strong {
+    @apply font-bold my-2;
+  }
+
+  .prose h1 {
+    @apply text-2xl font-bold my-2;
+  }
+
+  .prose h2 {
+    @apply text-lg font-bold my-2;
+  }
+
+  .prose ul {
+    @apply list-disc ml-5 my-2;
+  }
+
+  .prose ol {
+    @apply list-decimal ml-5 my-2;
+  }
+
+  .prose hr {
+    @apply border-t my-2;
+  }
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -100,4 +127,20 @@ body.initial-load {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.no-focus-effects:focus-visible {
+  border-color: inherit !important;
+  outline: none !important;
+  ring: none !important;
+  box-shadow: none !important;
 }
