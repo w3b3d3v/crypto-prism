@@ -4,11 +4,10 @@ import { Badge, MarkdownViewer, TracingBeam, Skeleton } from "@/components/ui";
 import { useParams } from "next/navigation";
 import { trpc } from "@/lib/trpc/client";
 import { formatDate } from "@/lib/utils";
-import { formatInsightType } from "@/modules/insights/ui/insights-section";
 
 const InsightSkeleton = () => (
   <TracingBeam className="px-6">
-    <div className="max-w-2xl mx-auto antialiased pt-20 relative">
+    <div className="max-w-2xl mx-auto antialiased pt-7 relative">
       <div className="mb-10 text-center">
         <div className="flex justify-center items-center gap-5 mb-7">
           <Skeleton className="h-8 w-20 rounded-full" />
@@ -23,7 +22,7 @@ const InsightSkeleton = () => (
       </div>
 
       <div className="space-y-3">
-        {[...Array(20)].map((_, i) => (
+        {[...Array(15)].map((_, i) => (
           <Skeleton key={i} className="h-4 w-full" />
         ))}
         <Skeleton className="h-4 w-2/3" />
@@ -46,8 +45,10 @@ const Page = () => {
           <div className="mb-10 text-center">
             <div className="flex justify-center items-center gap-5 mb-7">
               <Badge variant={"default"} className="rounded-full">
-                {formatInsightType(insight.type)}
+                {insight.type}
               </Badge>
+
+              <p className="text-xl font-semibold">{insight.name}</p>
 
               <p className="text-sm text-muted-foreground">
                 {formatDate(
@@ -59,11 +60,14 @@ const Page = () => {
 
             <div className="space-y-4">
               <h1 className="text-4xl font-bold">{insight.title}</h1>
+              <p className="text-md mb-4 text-muted-foreground">
+                {insight.description}
+              </p>
             </div>
           </div>
 
           <div className="text-sm prose prose-sm dark:prose-invert">
-            <MarkdownViewer content={insight.content} />
+            <MarkdownViewer content={insight.summary} />
           </div>
         </div>
       </TracingBeam>

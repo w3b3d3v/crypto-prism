@@ -1,8 +1,10 @@
 export type Insight = {
   id: string;
-  type: "video" | "channel_weekly" | "consolidated_weekly";
+  name: string;
+  type: "video" | "channel_weekly" | "master_weekly";
   title: string;
-  content: string;
+  description: string;
+  summary: string;
   created_at: {
     _seconds: number;
     _nanoseconds: number;
