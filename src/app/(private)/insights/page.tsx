@@ -27,7 +27,7 @@ const Page = () => {
       return insights?.filter((insight) => insight.type === "video");
     if (type === "channel")
       return insights?.filter((insight) =>
-        ["channel", "consolidated_weekly"].includes(insight.type)
+        ["channel_weekly", "master_weekly"].includes(insight.type)
       );
     return [];
   };
