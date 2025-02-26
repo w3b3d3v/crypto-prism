@@ -10,6 +10,19 @@ type InsightsSectionProps = {
   isPending: boolean;
 };
 
+export const formatInsightType = (type: string): string => {
+  switch (type) {
+    case "consolidated_weekly":
+      return "Consolidated Weekly";
+    case "channel":
+      return "Channel";
+    case "video":
+      return "Video";
+    default:
+      return type;
+  }
+};
+
 export const InsightsSection = ({
   filteredInsights,
   typeView,
@@ -37,7 +50,6 @@ export const InsightsSection = ({
           )}
         >
           <div className="col-span-3 flex flex-col gap-2">
-            <div className="text-md font-semibold">{insight.name}</div>
             <div className="text-sm text-muted-foreground">
               {formatDate(
                 insight.created_at._seconds,
@@ -45,14 +57,14 @@ export const InsightsSection = ({
               )}
             </div>
             <div className="max-w-fit">
-              <Badge variant="active">{insight.type}</Badge>
+              <Badge variant="active">{formatInsightType(insight.type)}</Badge>
             </div>
           </div>
 
           <div className="col-span-8 flex flex-col gap-3 max-w-2xl">
             <h2 className="text-xl font-semibold">{insight.title}</h2>
-            <p className="text-muted-foreground text-sm">
-              {insight.description}
+            <p className="text-muted-foreground text-sm line-clamp-4">
+              {insight.content}
             </p>
           </div>
         </article>
