@@ -1,13 +1,13 @@
-// import { Pinecone } from "@pinecone-database/pinecone";
+import { Pinecone } from "@pinecone-database/pinecone";
 
-// const apiKey = process.env.PINECONE_API_KEY;
+const apiKey = process.env.PINECONE_API_KEY;
 
-// if (!apiKey) {
-//   throw new Error("PINECONE_API_KEY is not set");
-// }
+if (!apiKey) {
+  throw new Error("PINECONE_API_KEY is not set");
+}
 
-// const pinecone = new Pinecone({
-//   apiKey,
-// });
+const pinecone = new Pinecone({
+  apiKey,
+});
 
-// export const index = pinecone.index("insights");
+export const index = pinecone.index("insights");
