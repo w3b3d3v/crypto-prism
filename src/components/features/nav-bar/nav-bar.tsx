@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Circle, Menu, Package2 } from "lucide-react";
-
+import { Menu, Package2 } from "lucide-react";
+import Image from "next/image";
 import { Button, Sheet, SheetTrigger, SheetContent } from "@/components/ui";
 
 import { NAVIGATION_ITEMS } from "@/lib/constants";
@@ -36,10 +36,12 @@ export const NavBar = () => {
     >
       <nav className="hidden w-full flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
         <div className="flex items-center gap-2 text-lg font-semibold md:text-base">
-          <Circle className="h-6 w-6" />
-          <p className="text-lg font-extrabold md:text-base bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/60 dark:from-primary dark:to-primary/60">
-            Weever
-          </p>
+          <Image
+            src="/images/logo-weever.svg"
+            alt="Weever Logo"
+            width={100}
+            height={24}
+          />
           <span className="sr-only">Weever</span>
         </div>
         {NAVIGATION_ITEMS.map((item) => (
