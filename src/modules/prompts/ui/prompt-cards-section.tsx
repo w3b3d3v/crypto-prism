@@ -1,4 +1,5 @@
 "use client";
+
 import {
   Card,
   CardContent,
@@ -7,12 +8,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui";
-import { EditPrompt } from "./edit-prompt";
 import { formatDate } from "@/lib/utils";
 import { Prompt } from "@/types/prompt";
 import { MarkdownViewer } from "@/components/ui/markdown-viewer";
 import { PromptCardsSkeleton } from "./prompt-cards-skeleton";
-
+import { EditPrompt } from "./edit-prompt";
+import { PromptSimulator } from "./prompt-simulator";
 export type TabFilter = "all" | "video" | "channel" | "master";
 
 export type PromptTextKeys =
@@ -85,8 +86,12 @@ export const PromptCardsSection = ({
             <MarkdownViewer content={promptData[promptType]} />
           </CardContent>
 
-          <CardFooter className="border-t px-6 py-4">
+          <CardFooter className="border-t px-6 py-4 flex gap-2">
             <EditPrompt prompt={promptData} promptType={promptType} />
+
+            {promptType === "video_summary_prompt" && (
+              <PromptSimulator prompt={promptData} promptType={promptType} />
+            )}
           </CardFooter>
         </Card>
       ))}
