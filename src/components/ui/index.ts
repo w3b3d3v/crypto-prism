@@ -1,5 +1,5 @@
 import Tiptap from "./tiptap";
-
+export * from "./stepper";
 export * from "./sheet";
 export * from "./input";
 export * from "./button";
