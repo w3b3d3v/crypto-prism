@@ -24,22 +24,25 @@ export const getAllVideosUseCase = protectedProcedure.query(async () => {
   const videosSnapshot = await db
     .collection("videos")
     .orderBy("published_at", "desc")
-    .limit(10)
+    .limit(50)
     .get();
 
-  const videos = videosSnapshot.docs.map((doc) => {
-    const videoData = doc.data();
-    const videoChannelId = videoData.channel_id as string;
-    const channelTitle = channelTitlesMap.get(videoChannelId) ?? null;
+  const videos = videosSnapshot.docs
+    .filter((doc) => doc.data().has_transcript === true)
+    .slice(0, 10)
+    .map((doc) => {
+      const videoData = doc.data();
+      const videoChannelId = videoData.channel_id as string;
+      const channelTitle = channelTitlesMap.get(videoChannelId) ?? null;
 
-    return {
-      id: doc.id,
-      ...videoData,
-      channel_id: videoChannelId,
-      channelTitle: channelTitle,
-      published_at: videoData.published_at as string,
-    } as VideoWithChannelTitle;
-  });
+      return {
+        id: doc.id,
+        ...videoData,
+        channel_id: videoChannelId,
+        channelTitle: channelTitle,
+        published_at: videoData.published_at as string,
+      } as VideoWithChannelTitle;
+    });
 
   return videos;
 });

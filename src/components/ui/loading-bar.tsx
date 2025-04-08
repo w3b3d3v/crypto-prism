@@ -6,9 +6,13 @@ import LoadingBar from "react-top-loading-bar";
 
 type LoadingBarProps = {
   isLoading?: boolean;
+  color?: string;
 };
 
-export const TopLoadingBar = ({ isLoading }: LoadingBarProps) => {
+export const TopLoadingBar = ({
+  isLoading,
+  color = "hsl(var(--foreground))",
+}: LoadingBarProps) => {
   const loadingRef = useRef<any>(null);
 
   useEffect(() => {
@@ -21,10 +25,10 @@ export const TopLoadingBar = ({ isLoading }: LoadingBarProps) => {
 
   return (
     <LoadingBar
-      color="hsl(var(--foreground))"
+      color={color}
       ref={loadingRef}
       height={3}
-      shadowStyle={{ boxShadow: "0 0 10px hsl(var(--foreground))" }}
+      shadowStyle={{ boxShadow: `0 0 10px ${color}` }}
     />
   );
 };

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, Package2 } from "lucide-react";
+import { Menu } from "lucide-react";
 import Image from "next/image";
 import { Button, Sheet, SheetTrigger, SheetContent } from "@/components/ui";
 
@@ -37,10 +37,18 @@ export const NavBar = () => {
       <nav className="hidden w-full flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
         <div className="flex items-center gap-2 text-lg font-semibold md:text-base">
           <Image
+            src="/images/logo-weever-black.svg"
+            alt="Weever Logo"
+            width={100}
+            height={24}
+            className="dark:hidden"
+          />
+          <Image
             src="/images/logo-weever.svg"
             alt="Weever Logo"
             width={100}
             height={24}
+            className="hidden dark:block"
           />
           <span className="sr-only">Weever</span>
         </div>
@@ -73,8 +81,21 @@ export const NavBar = () => {
               href="#"
               className="flex items-center gap-2 text-lg font-semibold"
             >
-              <Package2 className="h-6 w-6" />
-              <span className="sr-only">CriptoPrism</span>
+              <Image
+                src="/images/logo-weever-black.svg"
+                alt="Weever Logo"
+                width={100}
+                height={24}
+                className="dark:hidden"
+              />
+              <Image
+                src="/images/logo-weever.svg"
+                alt="Weever Logo"
+                width={100}
+                height={24}
+                className="hidden dark:block"
+              />
+              <span className="sr-only">Weever</span>
             </Link>
 
             {NAVIGATION_ITEMS.map((item) => (

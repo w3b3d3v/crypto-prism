@@ -15,7 +15,7 @@ export function LoadingProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <TopLoadingBar isLoading={isLoading} />
+      <TopLoadingBar isLoading={isLoading} color="hsl(24, 95%, 53%)" />
       {children}
     </>
   );

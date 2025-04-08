@@ -68,7 +68,6 @@ export const EditPrompt = ({ prompt, promptType }: EditPromptProps) => {
           <form
             className="flex flex-col flex-1"
             onSubmit={form.handleSubmit(async (data) => {
-              console.log("prompt", data);
               await updatePrompt.mutateAsync({
                 id: prompt.id,
                 promptType: promptType,
